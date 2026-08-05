@@ -1,0 +1,12 @@
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Pretty URL for the data API used by index.html
+[[redirects]]
+  from = "/api/tracker"
+  to = "/.netlify/functions/tracker"
+  status = 200
