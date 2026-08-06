@@ -1051,8 +1051,8 @@
   function renderNotesPanel(){
     var el=document.getElementById("notesPanel"); var all=[];
     state.suppliers.forEach(function(s){ (s.notesLog||[]).forEach(function(n){ all.push({sup:s.supplier, t:n.t, text:n.text}); }); });
-    all.sort(function(a,b){ return new Date(b.t)-new Date(a.t); }); all=all.slice(0,8);
-    if(!all.length){ el.innerHTML='<div class="glance-empty">No notes yet. Add them per supplier in Manage.</div>'; return; }
+    all.sort(function(a,b){ return new Date(b.t)-new Date(a.t); }); all=all.slice(0,3);
+    if(!all.length){ el.innerHTML='<div class="glance-empty">No notes yet. Add them per supplier in the Suppliers tab.</div>'; return; }
     el.innerHTML=all.map(function(n){
       return '<div class="glance-row"><span class="when">'+fmtWhen(n.t)+'</span><span class="main"><b>'+esc(n.sup)+'</b> \u00b7 '+esc(n.text)+'</span></div>';
     }).join("");
